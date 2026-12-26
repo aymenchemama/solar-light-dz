@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font:400 17px/1.75 var(--text);color:var(--night);background:#fff}
-img,video{display:block;max-width:100%;height:auto}
+img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ol,dl,dd{margin:0}
 h1,h2,h3,.price,.bar strong{font-family:var(--disp);font-weight:800;text-wrap:balance}
 h1{font-size:clamp(2.15rem,9vw,4.1rem);line-height:1.2}
@@ -48,17 +48,14 @@ input,select{width:100%;height:54px;border:1.5px solid var(--line);border-radius
 
 .night{background:radial-gradient(ellipse 90% 420px at 50% 0,#4A5C7C,transparent),var(--night);color:#fff}
 .in{max-width:1040px;margin:auto;padding:56px 20px;display:grid;gap:36px}
-.night video{width:min(100%,330px);margin:auto;border-radius:18px;background:#000;box-shadow:0 0 90px #FFE28A55}
-.night ol{padding:0;list-style:none;margin:22px 0 30px;display:grid;gap:20px}
+.night img{width:100%;border-radius:14px;box-shadow:0 0 90px #FFE28A40}
+.night ul{padding:0;list-style:none;margin:22px 0 30px;display:grid;gap:20px}
 .night h3{color:var(--glow)}
 .night .btn{background:var(--sun);color:var(--night)}
 .night .btn:hover{background:var(--glow)}
 .night :focus-visible{outline-color:#fff}
 
-.where{max-width:1040px;margin:auto;padding:56px 20px;display:grid;gap:24px}
-.where img{width:100%;border-radius:10px}
-.where p{margin-top:12px;color:var(--soft);max-width:34em}
-.faq{max-width:1040px;margin:auto;padding:0 20px 120px}
+.faq{max-width:1040px;margin:auto;padding:56px 20px 120px}
 .faq h2{margin-bottom:10px}
 details{border-bottom:1px solid #CCD4E0}
 summary{padding:17px 0;font-weight:600;cursor:pointer}
@@ -77,9 +74,8 @@ details p{padding-bottom:18px;color:var(--soft);max-width:40em}
  .price{font-size:3.3rem}
  .terms{font-size:1rem}
  .order{border-radius:18px;padding:32px}
- .in{grid-template-columns:330px 1fr;gap:80px;align-items:center;padding:80px 20px}
+ .in{grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;padding:80px 20px}
  .night .btn{width:auto;display:inline-block;min-width:240px}
- .where{grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;padding:80px 20px}
  .bar{display:none}
  .faq{padding-bottom:80px}
 }

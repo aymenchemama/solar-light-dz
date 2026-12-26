@@ -4,8 +4,7 @@
   var WILAYAS = 'أدرار,الشلف,الأغواط,أم البواقي,باتنة,بجاية,بسكرة,بشار,البليدة,البويرة,تمنراست,تبسة,تلمسان,تيارت,تيزي وزو,الجزائر,الجلفة,جيجل,سطيف,سعيدة,سكيكدة,سيدي بلعباس,عنابة,قالمة,قسنطينة,المدية,مستغانم,المسيلة,معسكر,ورقلة,وهران,البيض,إليزي,برج بوعريريج,بومرداس,الطارف,تندوف,تيسمسيلت,الوادي,خنشلة,سوق أهراس,تيبازة,ميلة,عين الدفلى,النعامة,عين تموشنت,غرداية,غليزان,تيميمون,برج باجي مختار,أولاد جلال,بني عباس,عين صالح,عين قزام,تقرت,جانت,المغير,المنيعة'.split(',');
   WILAYAS.forEach(function (w, i) { var v = String(i + 1).padStart(2, '0') + ' - ' + w; $('wilaya').add(new Option(v, v)); });
 
-  // شريط الطلب يظهر عندما يختفي العرض والنموذج، والفيديو يشتغل عندما يظهر
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // شريط الطلب يظهر عندما يختفي العرض والنموذج
   if ('IntersectionObserver' in window) {
     var seen = { hero: true, order: false };
     var io = new IntersectionObserver(function (es) {
@@ -13,10 +12,6 @@
       $('bar').classList.toggle('show', !seen.hero && !seen.order);
     });
     io.observe($('hero')); io.observe($('order'));
-    if (!calm) new IntersectionObserver(function (es) {
-      var v = $('demo');
-      if (es[es.length - 1].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
-    }, { threshold: .35 }).observe($('demo'));
   }
 
   function setQty(n) { qty = Math.min(MAX, Math.max(1, n)); $('qty').textContent = qty; $('total').textContent = qty * PRICE; $('minus').disabled = qty === 1; $('plus').disabled = qty === MAX; }
